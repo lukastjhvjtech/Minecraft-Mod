@@ -3,9 +3,12 @@ package de.lukas.nemosae2compat.mixin;
 import appeng.client.gui.me.common.MEStorageScreen;
 import com.nemonotfound.nemos.inventory.sorting.factory.*;
 import com.nemonotfound.nemos.inventory.sorting.models.*;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -42,17 +45,49 @@ public abstract class MEStorageScreenMixin {
         try {
             var button = factory.createButton(range, pos, offset, size, menu);
             if (button != null) {
-                // Füge den Button als Widget hinzu (für Klicks)
-                if (button instanceof GuiEventListener listener) {
-                    screen.addWidget(listener);
-                }
-                // Füge den Button als Renderable hinzu (für Anzeige)
-                if (button instanceof Renderable renderable) {
-                    screen.addRenderableOnly(renderable);
-                }
+                // Wrapper erstellt, der alle drei Interfaces implementiert
+                AbstractWidget wrapper = new NemoButtonWrapper(
+                    pos.x(), pos.y(), 18, 18, button
+                );
+                screen.addRenderableWidget(wrapper);
             }
         } catch (Exception e) {
             System.err.println("[Nemo's AE2 Compat] Button Fehler: " + e.getMessage());
+        }
+    }
+    
+    // Wrapper-Klasse, die alle drei Interfaces implementiert
+    private static class NemoButtonWrapper extends AbstractWidget {
+        private final Object nemoButton;
+        
+        NemoButtonWrapper(int x, int y, int width, int height, Object nemoButton) {
+            super(x, y, width, height, Component.empty());
+            this.nemoButton = nemoButton;
+        }
+        
+        @Override
+        protected void renderWidget(net.minecraft.client.gui.GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+            if (nemoButton instanceof Renderable renderable) {
+                renderable.render(guiGraphics, mouseX, mouseY, partialTick);
+            }
+        }
+        
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            if (nemoButton instanceof GuiEventListener listener) {
+                return listener.mouseClicked(mouseX, mouseY, button);
+            }
+            return false;
+        }
+        
+        @Override
+        public NarratableEntry.NarrationPriority narrationPriority() {
+            return NarratableEntry.NarrationPriority.NONE;
+        }
+        
+        @Override
+        public void updateNarration(net.minecraft.client.gui.narration.NarrationElementOutput output) {
+            // Keine Narration
         }
     }
 }
