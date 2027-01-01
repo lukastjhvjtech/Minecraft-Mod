@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.lukas.nemosae2compat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MEStorageScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
