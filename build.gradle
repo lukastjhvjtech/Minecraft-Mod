@@ -30,9 +30,6 @@ repositories {
 }
 
 dependencies {
-    // AE2 19.2.19 für MC 1.21.1 NeoForge
+    // Nur AE2 wird noch benötigt
     compileOnly 'maven.modrinth:XxWD5pD3:19.2.19'
-    
-    // Nemo's 1.21.1-1.8 für NeoForge (Java 21 kompatibel!)
-    compileOnly 'maven.modrinth:JHgf35QL:1RpElreO'
 }
