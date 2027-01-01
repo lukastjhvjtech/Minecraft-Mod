@@ -9,6 +9,9 @@ displayName="Nemo's AE2 Compatibility"
 description="Fuegt Nemo's Sorting Buttons zum AE2 Terminal hinzu."
 authors="Lukas"
 
+[[mixins]]
+config = "nemos_ae2_compat.mixins.json"
+
 [[dependencies.nemos_ae2_compat]]
 modId="neoforge"
 type="required"
@@ -26,13 +29,13 @@ side="CLIENT"
 [[dependencies.nemos_ae2_compat]]
 modId="ae2"
 type="required"
-versionRange="[15.0.0,)"
+versionRange="[19.0.0,)"
 ordering="AFTER"
 side="CLIENT"
 
 [[dependencies.nemos_ae2_compat]]
 modId="nemos_inventory_sorting"
 type="required"
-versionRange="[1.0.0,)"
+versionRange="[26.0.0,)"
 ordering="AFTER"
 side="CLIENT"
