@@ -13,7 +13,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = '21.1.269'  // Exakt deine Version!
+    version = '21.1.269'
     mods {
         nemosae2compat {
             sourceSet sourceSets.main
@@ -32,6 +32,7 @@ repositories {
 dependencies {
     // AE2 19.2.19 für MC 1.21.1 NeoForge
     compileOnly 'maven.modrinth:XxWD5pD3:19.2.19'
-    // Nemo's 26.2-1.21.1 für NeoForge
-    compileOnly 'maven.modrinth:JHgf35QL:4ppmdySb'
+    
+    // Nemo's 1.21.1-1.8 für NeoForge (Java 21 kompatibel!)
+    compileOnly 'maven.modrinth:JHgf35QL:1RpElreO'
 }
