@@ -4,6 +4,7 @@ import appeng.client.gui.me.common.MEStorageScreen;
 import com.nemonotfound.nemos.inventory.sorting.factory.*;
 import com.nemonotfound.nemos.inventory.sorting.models.*;
 import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +42,14 @@ public abstract class MEStorageScreenMixin {
         try {
             var button = factory.createButton(range, pos, offset, size, menu);
             if (button != null) {
-                screen.addRenderableWidget((Renderable) button);
+                // Füge den Button als Widget hinzu (für Klicks)
+                if (button instanceof GuiEventListener listener) {
+                    screen.addWidget(listener);
+                }
+                // Füge den Button als Renderable hinzu (für Anzeige)
+                if (button instanceof Renderable renderable) {
+                    screen.addRenderableOnly(renderable);
+                }
             }
         } catch (Exception e) {
             System.err.println("[Nemo's AE2 Compat] Button Fehler: " + e.getMessage());
