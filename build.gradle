@@ -13,7 +13,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = '21.1.72'
+    version = '21.1.269'  // Exakt deine Version!
     mods {
         nemosae2compat {
             sourceSet sourceSets.main
@@ -22,10 +22,16 @@ neoForge {
 }
 
 repositories {
-    maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
-    compileOnly 'maven.modrinth:ae2:15.2.15'
-    compileOnly 'maven.modrinth:nemos-inventory-sorting:1.21.1-1.8.2'
+    // AE2 19.2.19 für MC 1.21.1 NeoForge
+    compileOnly 'maven.modrinth:XxWD5pD3:19.2.19'
+    // Nemo's 26.2-1.21.1 für NeoForge
+    compileOnly 'maven.modrinth:JHgf35QL:4ppmdySb'
 }
