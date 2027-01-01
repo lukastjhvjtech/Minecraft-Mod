@@ -6,7 +6,7 @@ license="MIT"
 modId="nemos_ae2_compat"
 version="1.0.0"
 displayName="Nemo's AE2 Compatibility"
-description="Fuegt Nemo's Sorting Buttons zum AE2 Terminal hinzu."
+description="Fuegt Sorting Buttons zum AE2 Terminal hinzu."
 authors="Lukas"
 
 [[mixins]]
@@ -30,12 +30,5 @@ side="CLIENT"
 modId="ae2"
 type="required"
 versionRange="[19.0.0,)"
-ordering="AFTER"
-side="CLIENT"
-
-[[dependencies.nemos_ae2_compat]]
-modId="nemos_inventory_sorting"
-type="required"
-versionRange="[26.0.0,)"
 ordering="AFTER"
 side="CLIENT"
